@@ -17,12 +17,12 @@ with identical arithmetic. Every output passes the problem's checks against an F
 
 > [!NOTE]
 > We have since generalized these expert GEMMs into an SGLang backend for NVFP4 mixture-of-experts models on Hopper,
-> proposed in [#50801](https://github.com/sgl-project/sglang/pull/50801) and
-> [#51227](https://github.com/sgl-project/sglang/pull/51227). It serves DeepSeek-R1, Qwen3, Qwen3.8, GLM-5.3 and
-> GLM-5.3-Flash at any expert width. On H100s it processes 16,000-token prompts 1.10x to 1.76x faster than Marlin, and
-> with the decode kernels in [#51393](https://github.com/sgl-project/sglang/pull/51393) it generates for a single user
-> as fast as Marlin on GLM-5.3-Flash and 1.11x faster on Qwen3.6. It also serves Qwen3.8 on four GPUs, a setup in which
-> stock SGLang crashes at startup.
+> on the branches [perf/nvfp4-moe-general](https://github.com/ericligit05/sglang/tree/perf/nvfp4-moe-general) and
+> [perf/nvfp4-moe-decode3-stacked](https://github.com/ericligit05/sglang/tree/perf/nvfp4-moe-decode3-stacked). It
+> serves DeepSeek-R1, Qwen3, Qwen3.8, GLM-5.3 and GLM-5.3-Flash at any expert width. On H100s it processes
+> 16,000-token prompts 1.10x to 1.76x faster than Marlin, and with the decode kernels it generates for a single user
+> as fast as Marlin on GLM-5.3-Flash and 1.11x faster on Qwen3.6. It also serves Qwen3.8 on four GPUs, where SGLang
+> main of 2026-11-15 crashed at startup.
 
 <p align="center"><img src="figures/architecture.svg" width="100%" alt="The layer's data flow and the inside of one expert-GEMM CTA"></p>
 
